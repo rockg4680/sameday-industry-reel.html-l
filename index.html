@@ -9,7 +9,7 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #0d0d0d; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: "DM Sans", sans-serif; padding: 32px 0; }
-  .stage { width: 360px; height: 560px; background: #0d0d0d; border-radius: 20px; border: 1px solid #1e1e1e; position: relative; overflow: hidden; }
+  .stage { width: 360px; height: 560px; background: #000000; border-radius: 20px; border: 1px solid #1e1e1e; position: relative; overflow: hidden; }
   .stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px); background-size: 30px 30px; pointer-events: none; z-index: 0; }
   .glow-amber { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,186,82,0.13) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-55%); opacity: 0; pointer-events: none; transition: opacity 0.9s ease; z-index: 0; }
   .glow-purple { position: absolute; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(220,199,255,0.09) 0%, transparent 70%); top: 62%; left: 50%; transform: translate(-50%,-30%); opacity: 0; pointer-events: none; transition: opacity 0.9s ease 0.2s; z-index: 0; }
