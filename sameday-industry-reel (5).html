@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sameday AI — Industry Reel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0d0d; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; font-family: "DM Sans", sans-serif; padding: 32px 0; }
+  .stage { width: 360px; height: 560px; background: #0d0d0d; border-radius: 20px; border: 1px solid #1e1e1e; position: relative; overflow: hidden; }
+  .stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px); background-size: 30px 30px; pointer-events: none; z-index: 0; }
+  .glow-amber { position: absolute; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(255,186,82,0.13) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-55%); opacity: 0; pointer-events: none; transition: opacity 0.9s ease; z-index: 0; }
+  .glow-purple { position: absolute; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(220,199,255,0.09) 0%, transparent 70%); top: 62%; left: 50%; transform: translate(-50%,-30%); opacity: 0; pointer-events: none; transition: opacity 0.9s ease 0.2s; z-index: 0; }
+  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; z-index: 2; pointer-events: none; }
+  .slide.active { animation: slideIn 0.55s cubic-bezier(0.22,1,0.36,1) forwards; pointer-events: all; }
+  .slide.exit { animation: slideOut 0.4s cubic-bezier(0.4,0,1,1) forwards; }
+  @keyframes slideIn { from { opacity:0; transform:translateY(28px) scale(0.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+  @keyframes slideOut { from { opacity:1; transform:translateY(0) scale(1); } to { opacity:0; transform:translateY(-24px) scale(0.96); } }
+  .industry-icon { width: 72px; height: 72px; margin-bottom: 24px; animation: iconPop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.15s both; }
+  .industry-icon svg { width: 100%; height: 100%; }
+  @keyframes iconPop { from { transform:scale(0.5); opacity:0; } to { transform:scale(1); opacity:1; } }
+  .industry-label { font-family: "Space Grotesk", sans-serif; font-size: 38px; font-weight: 700; color: #fff; letter-spacing: -1px; text-align: center; line-height: 1; animation: fadeUp 0.45s ease 0.2s both; }
+  .accent-line { height: 3px; width: 40px; border-radius: 2px; margin-top: 18px; animation: lineGrow 0.45s ease 0.3s both; transform-origin: center; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes lineGrow { from { transform:scaleX(0); opacity:0; } to { transform:scaleX(1); opacity:1; } }
+  .logo-screen { position: absolute; inset: 0; background: #0d0d0d; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; }
+  .logo-screen.visible { opacity: 1; pointer-events: all; }
+  .logo-inner { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+  .logo-svg-wrap { width: 240px; opacity: 0; transform: scale(0.88) translateY(10px); transition: opacity 0.6s cubic-bezier(0.34,1.2,0.64,1) 0.2s, transform 0.6s cubic-bezier(0.34,1.2,0.64,1) 0.2s; }
+  .logo-svg-wrap svg { width: 100%; height: auto; display: block; }
+  .logo-svg-wrap.in { opacity: 1; transform: scale(1) translateY(0); }
+  .logo-divider { width: 0; height: 2px; background: linear-gradient(90deg, #ffba52, #dcc7ff); border-radius: 1px; margin: 22px auto 18px; transition: width 0.5s cubic-bezier(0.4,0,0.2,1) 0.6s; }
+  .logo-divider.in { width: 52px; }
+  .logo-tagline { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.3); letter-spacing: 2.5px; text-transform: uppercase; opacity: 0; transition: opacity 0.5s ease 0.9s; }
+  .logo-tagline.in { opacity: 1; }
+  .logo-url { font-size: 11px; color: rgba(255,255,255,0.18); letter-spacing: 1px; margin-top: 8px; opacity: 0; transition: opacity 0.5s ease 1.05s; }
+  .logo-url.in { opacity: 1; }
+  .dots { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 7px; z-index: 10; transition: opacity 0.4s ease; }
+  .dot { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); transition: all 0.35s ease; }
+  .dot.active { width: 20px; background: #ffba52; }
+  .replay-btn { margin-top: 22px; background: transparent; border: 1px solid rgba(255,186,82,0.35); color: #ffba52; font-family: "DM Sans", sans-serif; font-size: 12px; font-weight: 500; padding: 8px 22px; border-radius: 100px; cursor: pointer; letter-spacing: 0.3px; transition: all 0.2s; }
+  .replay-btn:hover { background: rgba(255,186,82,0.08); border-color: rgba(255,186,82,0.6); }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="glow-amber" id="glow-amber"></div>
+  <div class="glow-purple" id="glow-purple"></div>
+  <div class="slide" id="slide-0">
+    <div class="industry-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="22" width="48" height="26" rx="4"/><line x1="8" y1="34" x2="56" y2="34"/><circle cx="32" cy="43" r="4"/><line x1="20" y1="28" x2="44" y2="28"/><line x1="16" y1="22" x2="16" y2="12"/><line x1="32" y1="22" x2="32" y2="10"/><line x1="48" y1="22" x2="48" y2="12"/></svg></div>
+    <div class="industry-label">HVAC</div>
+    <div class="accent-line" style="background:#ffba52;"></div>
+  </div>
+  <div class="slide" id="slide-1">
+    <div class="industry-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8 L20 30 Q20 38 28 38 L46 38"/><path d="M46 38 Q54 38 54 46 L54 56"/><rect x="14" y="4" width="12" height="8" rx="2"/><rect x="48" y="52" width="12" height="8" rx="2"/><line x1="10" y1="26" x2="30" y2="26"/><line x1="20" y1="16" x2="20" y2="36"/></svg></div>
+    <div class="industry-label">Plumbing</div>
+    <div class="accent-line" style="background:#dcc7ff;"></div>
+  </div>
+  <div class="slide" id="slide-2">
+    <div class="industry-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="38" rx="13" ry="17"/><ellipse cx="32" cy="20" rx="8" ry="8"/><line x1="19" y1="30" x2="8" y2="24"/><line x1="19" y1="38" x2="7" y2="38"/><line x1="19" y1="46" x2="8" y2="52"/><line x1="45" y1="30" x2="56" y2="24"/><line x1="45" y1="38" x2="57" y2="38"/><line x1="45" y1="46" x2="56" y2="52"/><line x1="28" y1="14" x2="25" y2="7"/><line x1="36" y1="14" x2="39" y2="7"/></svg></div>
+    <div class="industry-label">Pest Control</div>
+    <div class="accent-line" style="background:#ffba52;"></div>
+  </div>
+  <div class="slide" id="slide-3">
+    <div class="industry-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4,32 32,8 60,32"/><polyline points="12,32 12,56 52,56 52,32"/><rect x="24" y="38" width="16" height="18"/><line x1="12" y1="32" x2="52" y2="32"/></svg></div>
+    <div class="industry-label">Roofing</div>
+    <div class="accent-line" style="background:#dcc7ff;"></div>
+  </div>
+  <div class="slide" id="slide-4">
+    <div class="industry-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="36,4 20,34 30,34 28,60 44,30 34,30"/></svg></div>
+    <div class="industry-label">Electrical</div>
+    <div class="accent-line" style="background:#ffba52;"></div>
+  </div>
+  <div class="slide" id="slide-5">
+    <div class="industry-icon"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="32" y1="54" x2="32" y2="28"/><path d="M32 28 Q32 12 20 10 Q20 24 32 28"/><path d="M32 36 Q32 20 44 18 Q44 32 32 36"/><path d="M32 44 Q22 40 18 30 Q28 28 32 44"/><line x1="16" y1="54" x2="48" y2="54"/><path d="M10 58 Q32 52 54 58"/></svg></div>
+    <div class="industry-label">Landscaping</div>
+    <div class="accent-line" style="background:#dcc7ff;"></div>
+  </div>
+  <div class="logo-screen" id="logo-screen">
+    <div class="logo-inner">
+      <div class="logo-svg-wrap" id="logo-svg-wrap">
+        <img src="logo.png" style="width:100%;height:auto;display:block;" alt="Sameday"/>
+      </div>
+      <div class="logo-divider" id="logo-divider"></div>
+      <div class="logo-tagline" id="logo-tagline">Helping Service Businesses Win</div>
+      <div class="logo-url" id="logo-url">gosameday.com</div>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+</div>
+<button class="replay-btn" onclick="startReel()">&#8635; Replay</button>
+<script>
+  const slides = ["slide-0","slide-1","slide-2","slide-3","slide-4","slide-5"];
+  let current = -1, timer = null;
+  function buildDots() {
+    const el = document.getElementById("dots"); el.innerHTML = "";
+    slides.forEach((_, i) => { const d = document.createElement("div"); d.className = "dot" + (i===0?" active":""); d.id="dot-"+i; el.appendChild(d); });
+  }
+  function setDot(i) { slides.forEach((_,j) => { const d=document.getElementById("dot-"+j); if(d) d.className="dot"+(j===i?" active":""); }); }
+  function showSlide(index) {
+    if (current>=0) { const p=document.getElementById(slides[current]); p.classList.remove("active"); p.classList.add("exit"); setTimeout(()=>{p.classList.remove("exit");p.style.opacity=0;},420); }
+    current=index; setDot(index);
+    const el=document.getElementById(slides[index]); el.style.opacity=0; el.classList.remove("exit"); void el.offsetWidth; el.classList.add("active");
+  }
+  function showLogoScreen() {
+    document.getElementById("dots").style.opacity=0;
+    const last=document.getElementById(slides[current]); last.classList.remove("active"); last.classList.add("exit");
+    setTimeout(()=>{last.classList.remove("exit");last.style.opacity=0;},420);
+    setTimeout(()=>{
+      const screen=document.getElementById("logo-screen"); screen.classList.add("visible");
+      setTimeout(()=>{document.getElementById("glow-amber").style.opacity=1;document.getElementById("glow-purple").style.opacity=1;},100);
+      setTimeout(()=>document.getElementById("logo-svg-wrap").classList.add("in"),200);
+      setTimeout(()=>document.getElementById("logo-divider").classList.add("in"),450);
+      setTimeout(()=>document.getElementById("logo-tagline").classList.add("in"),680);
+      setTimeout(()=>document.getElementById("logo-url").classList.add("in"),820);
+    },480);
+  }
+  function resetAll() {
+    clearTimeout(timer); current=-1;
+    slides.forEach(id=>{const el=document.getElementById(id);el.classList.remove("active","exit");el.style.opacity=0;});
+    const screen=document.getElementById("logo-screen"); screen.style.transition="none"; screen.style.opacity=0; screen.classList.remove("visible");
+    setTimeout(()=>{screen.style.transition="opacity 0.5s ease";},50);
+    document.getElementById("glow-amber").style.opacity=0; document.getElementById("glow-purple").style.opacity=0;
+    document.getElementById("logo-svg-wrap").classList.remove("in");
+    const div=document.getElementById("logo-divider"); div.style.transition="none"; div.classList.remove("in");
+    setTimeout(()=>{div.style.transition="width 0.5s cubic-bezier(0.4,0,0.2,1) 0.6s";},50);
+    document.getElementById("logo-tagline").classList.remove("in");
+    document.getElementById("logo-url").classList.remove("in");
+    document.getElementById("dots").style.opacity=1;
+  }
+  function startReel() {
+    resetAll(); buildDots(); let i=0;
+    function next() { if(i<slides.length){showSlide(i++);timer=setTimeout(next,1100);}else{timer=setTimeout(showLogoScreen,400);} }
+    setTimeout(next,300);
+  }
+  startReel();
+</script>
+</body>
+</html>
